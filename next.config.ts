@@ -78,7 +78,12 @@ const nextConfig: NextConfig = {
   // Harmless outside Docker: `next start` keeps working as before.
   output: "standalone",
   experimental: {
-    turbopackPluginRuntimeStrategy: "workerThreads",
+    // Needed on Hostinger, whose build env kills Turbopack's PostCSS
+    // child process. Skipped on Vercel: Next forces childProcesses on
+    // Node >=24.13.1 anyway and only logs a warning there.
+    ...(process.env.VERCEL
+      ? {}
+      : { turbopackPluginRuntimeStrategy: "workerThreads" as const }),
     cpus: 4,
   },
   // Stop `next dev` from overwriting the repo's hand-written AGENTS.md.
