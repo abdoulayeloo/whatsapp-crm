@@ -13,6 +13,7 @@ describe('PHONE_COUNTRIES', () => {
     expect(findPhoneCountry('91')?.regions).toEqual(['IN']);
     expect(findPhoneCountry('1')?.regions).toEqual(['US', 'CA']);
     expect(findPhoneCountry('44')?.regions).toEqual(['GB']);
+    expect(findPhoneCountry('221')?.regions).toEqual(['SN']);
   });
 
   it('has unique, digit-only calling codes', () => {
@@ -37,6 +38,7 @@ describe('phoneMatchesCountry', () => {
     expect(phoneMatchesCountry('919876543210', '91')).toBe(true);
     expect(phoneMatchesCountry('+1 (415) 555-1212', '1')).toBe(true);
     expect(phoneMatchesCountry('+44 20 7946 0958', '44')).toBe(true);
+    expect(phoneMatchesCountry('+221 77 123 45 67', '221')).toBe(true);
   });
 
   it('does not match a different calling code', () => {
