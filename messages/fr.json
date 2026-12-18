@@ -2523,7 +2523,8 @@
     "NGN": "Naira nigérian",
     "SGD": "Dollar de Singapour",
     "MXN": "Peso mexicain",
-    "COP": "Peso colombien"
+    "COP": "Peso colombien",
+    "XOF": "Franc CFA (BCEAO)"
   },
   "TemplateStatus": {
     "DRAFT": "Brouillon",
