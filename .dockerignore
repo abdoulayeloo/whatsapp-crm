@@ -14,4 +14,8 @@ docker-compose*.yml
 .dockerignore
 .vscode
 .idea
+.claude
+.codex
+.mcp.json
 coverage
+*.tsbuildinfo
