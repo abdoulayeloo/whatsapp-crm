@@ -77,6 +77,14 @@ const nextConfig: NextConfig = {
   // Docker image can run without node_modules or the Next CLI.
   // Harmless outside Docker: `next start` keeps working as before.
   output: "standalone",
+  // The only next/image use is the 192×192 brand logo, already sized
+  // for the web, so the on-the-fly optimizer buys nothing. Turning it
+  // off lets the standalone bundle drop sharp and its libvips binaries
+  // (~20 MB), which are only loaded by /_next/image.
+  images: { unoptimized: true },
+  outputFileTracingExcludes: {
+    "*": ["node_modules/sharp/**", "node_modules/@img/**"],
+  },
   experimental: {
     // Needed on Hostinger, whose build env kills Turbopack's PostCSS
     // child process. Skipped on Vercel: Next forces childProcesses on
